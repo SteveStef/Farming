@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmer holding tools</title>
+<meta name="claude:search" content="Pixel-art options for a farming game character holding a hoe, a watering can and seed packets: three ways to hold them while walking, and the animations for using each one. A live preview walks the farmer around a grass field, with choices for item, holding style and tool upgrade, and picks to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#3f7a35,#11251f);--band:light-dark(#356b2d,#0d1d18);
+  --panel:light-dark(#f6e8c8,#2b241c);--panel2:light-dark(#ecd8ae,#3a3026);
+  --ink:light-dark(#3a281b,#f3e6cc);--soft:light-dark(#6a5442,#c9b89a);
+  --wood:light-dark(#8a5a3b,#6b4a32);--wood2:light-dark(#5e3c26,#4a3222);
+  --gold:#f2b33d;--paper:light-dark(#fffaf0,#211b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);color:#fff8e6}
+h3{font-size:21px;font-weight:500}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+canvas{image-rendering:pixelated;display:block}
+.wood{background:var(--panel);border:4px solid var(--wood);box-shadow:0 4px 0 var(--wood2),0 10px 24px #0003;border-radius:10px}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+section:nth-of-type(even){background:var(--band)}
+.inner{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:20px}
+.head p{color:#e9f3dc;max-width:62ch}
+:root[data-theme=dark] .head p{color:#c9d8c2}
+
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#4f9a3f;border:4px solid var(--wood);border-radius:10px;box-shadow:0 4px 0 var(--wood2);overflow:hidden}
+.stage canvas{width:100%;height:auto}
+.ctl{padding:18px 20px;display:grid;gap:14px;align-content:start}
+.ctl p.lead{color:var(--soft)}
+.grp{display:grid;gap:6px}
+.grp>span{font-weight:800;font-size:14px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:3px solid var(--wood);background:var(--paper);font-weight:800}
+.btn:hover{background:var(--panel2)}
+.btn[aria-pressed=true]{background:var(--wood);color:#fff8e6}
+.btn.pick[aria-pressed=true]{background:var(--gold);border-color:var(--wood2);color:#3a281b}
+.btn.go{background:var(--gold);border-color:var(--wood2);color:#3a281b}
+.hint{font-size:14px;color:var(--soft)}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .what{color:var(--soft);font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#4f9a3f;border-radius:8px;padding:4px}
+.trio canvas{width:100%;height:auto}
+.trio figcaption{font-size:13px;text-align:center;color:#fff8e6;font-weight:700;padding-bottom:4px}
+figure{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picks{padding:20px;display:grid;gap:14px}
+.picks pre{margin:0;padding:14px;border-radius:8px;background:var(--paper);white-space:pre-wrap;font:15px/1.5 Nunito,system-ui,sans-serif}
+.note{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<section id="try">
+  <div class="inner top">
+    <div class="stage"><canvas id="stage" width="192" height="128" aria-label="The farmer walking around a small field holding the chosen item"></canvas></div>
+    <div class="ctl wood">
+      <h1>The farmer's hands</h1>
+      <p class="lead">How your farmer holds the hoe, the watering can and seeds, and how each one is used. Change anything here and the farmer below changes with it.</p>
+      <div class="grp"><span>Holding</span><div class="seg" id="items"></div></div>
+      <div class="grp"><span>Style</span><div class="seg" id="styles"></div></div>
+      <div class="grp"><span>Tool upgrade</span><div class="seg" id="tiers"></div></div>
+      <div class="row"><button class="btn go" id="use" type="button">Use it</button><span class="hint">or press Space. Arrow keys or WASD walk.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="hold">
+  <div class="inner">
+    <div class="head"><h2>Three ways to hold things</h2><p>Each one shown walking toward you, away from you and to the side. Pick the one you like for the game.</p></div>
+    <div class="grid" id="style-cards"></div>
+  </div>
+</section>
+
+<section id="use-it">
+  <div class="inner">
+    <div class="head"><h2>Using them</h2><p>What happens when you press E: the hoe swings down into the tile in front, the can tips and pours, and seeds are scattered.</p></div>
+    <div class="grid" id="use-cards"></div>
+  </div>
+</section>
+
+<section id="upgrades">
+  <div class="inner">
+    <div class="head"><h2>Tool upgrades</h2><p>Bram's copper and gold upgrades show in the farmer's hands too, matching the icons in the hotbar.</p></div>
+    <div class="grid" id="tier-cards"></div>
+  </div>
+</section>
+
+<section id="picks">
+  <div class="inner">
+    <div class="head"><h2>Your pick</h2><p>Copy this and paste it in the chat, along with anything you'd like changed.</p></div>
+    <div class="picks wood">
+      <pre id="summary"></pre>
+      <div class="row"><button class="btn" id="copy" type="button">Copy my pick</button><span class="note" id="copied" role="status"></span></div>
+    </div>
+  </div>
+</section>
+
+<script src="art.js"></script>
+<script src="held.js"></script>
+<script>
+{
+  const A = makeArt(), HA = HeldArt(A), $ = (s) => document.querySelector(s);
+  const ITEMS = [['hoe', 'Hoe'], ['can', 'Watering can'], ['seeds:carrot', 'Carrot seeds'], ['seeds:tomato', 'Tomato seeds'], ['seeds:cabbage', 'Cabbage seeds']];
+  const STYLES = [['hand', 'In hand', 'The tool sits in one hand and swings with the arm as you walk. Simple, and you always see what you have.'],
+    ['carry', 'Carried', 'The hoe rests on the shoulder, the can is held in front with both hands, and seeds ride in a pouch on the belt.'],
+    ['badge', 'Bubble', "Nothing in the hands: a little bubble by the head shows what's selected. Never covers the farmer."]];
+  const TIERS = [['0', 'Basic'], ['1', 'Copper'], ['2', 'Gold']];
+  const DIRS = [['down', 'Toward you'], ['up', 'Away'], ['side', 'Side']];
+  let state = { item: 'hoe', style: 'hand', tier: 0, pick: null };
+  const KEY = 'farm-held-pick';
+
+  // ---------- frames to images ----------
+  const cache = new Map();
+  function img(fr) {
+    if (cache.has(fr)) return cache.get(fr);
+    const c = document.createElement('canvas'); c.width = HA.W; c.height = HA.H;
+    const g = c.getContext('2d'), id = g.createImageData(HA.W, HA.H);
+    fr.c.forEach((col, i) => {
+      if (!col) return;
+      let r, gg, b, a = 255;
+      if (col.startsWith('rgba')) { const v = col.slice(5, -1).split(',').map(Number); [r, gg, b] = v; a = Math.round(v[3] * 255); }
+      else { r = parseInt(col.slice(1, 3), 16); gg = parseInt(col.slice(3, 5), 16); b = parseInt(col.slice(5, 7), 16); }
+      id.data.set([r, gg, b, a], i * 4);
+    });
+    g.putImageData(id, 0, 0); cache.set(fr, c); return c;
+  }
+  const sets = new Map();
+  const walkFrames = (dir, item, style, tier) => { const k = ['w', dir, item, style, tier].join(); if (!sets.has(k)) sets.set(k, HA.walk(dir, item, style, tier).map(img)); return sets.get(k); };
+  const useFrames = (dir, item, tier) => { const k = ['u', dir, item, tier].join(); if (!sets.has(k)) sets.set(k, HA.use(dir, item, tier).map(img)); return sets.get(k); };
+  const USE_MS = { hoe: [200, 90, 140, 220], can: [150, 150, 150, 150, 150, 150, 150, 150, 150], seeds: [180, 140, 320] };
+  const useMs = (item) => USE_MS[item.split(':')[0]];
+  // the can's three pour frames play three times
+  const useSeq = (item, n) => item === 'can' ? Array.from({ length: 9 }, (_, i) => i % n) : Array.from({ length: n }, (_, i) => i);
+
+  // grass, drawn once: two greens in tiles, a few tufts
+  function grass(g, w, h) {
+    for (let y = 0; y < h; y += 16) for (let x = 0; x < w; x += 16) {
+      g.fillStyle = ((x + y) / 16) % 2 ? '#5aa646' : '#54a043'; g.fillRect(x, y, 16, 16);
+    }
+    g.fillStyle = '#7cc252';
+    for (let i = 0; i < 60; i++) { const x = (i * 53) % w, y = (i * 97) % h; g.fillRect(x, y, 1, 2); g.fillRect(x + 2, y + 1, 1, 1); }
+  }
+  const field = document.createElement('canvas');
+
+  // ---------- the stage: walk around with the keys, or on a loop when idle ----------
+  const st = $('#stage'), sg = st.getContext('2d');
+  field.width = st.width; field.height = st.height; grass(field.getContext('2d'), st.width, st.height);
+  const player = { x: 5, y: 3, px: 5 * 16, py: 3 * 16, facing: 'down', flip: false, moving: 0, step: 0, using: null, auto: true, idleAt: 0 };
+  const LOOP = [['right', 3], ['down', 2], ['left', 6], ['up', 2], ['right', 3]];
+  let loopI = 0, loopLeft = LOOP[0][1], last = performance.now(), held = null;
+  const DV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  function face(d) { player.facing = d === 'left' || d === 'right' ? 'side' : d; player.flip = d === 'left'; player.dir = d; }
+  function tryMove(d) {
+    face(d);
+    const nx = player.x + DV[d][0], ny = player.y + DV[d][1];
+    if (nx < 1 || ny < 1 || nx > 10 || ny > 6) return false;
+    player.x = nx; player.y = ny; player.moving = 1; return true;
+  }
+  function use() {
+    if (player.using) return;
+    const frames = useFrames(player.facing, state.item, state.tier);
+    player.using = { frames, seq: useSeq(state.item, frames.length), ms: useMs(state.item), i: 0, t: 0 };
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frameStage(now) {
+    const dt = Math.min(64, now - last); last = now;
+    const tx = player.x * 16, ty = player.y * 16;
+    if (player.using) {
+      const u = player.using; u.t += dt;
+      while (u.t > u.ms[Math.min(u.i, u.ms.length - 1)]) { u.t -= u.ms[Math.min(u.i, u.ms.length - 1)]; u.i++; }
+      if (u.i >= u.seq.length) { player.using = null; player.idleAt = now; }
+    } else if (player.px !== tx || player.py !== ty) {
+      const sp = dt * 0.055;
+      player.px += Math.sign(tx - player.px) * Math.min(sp, Math.abs(tx - player.px));
+      player.py += Math.sign(ty - player.py) * Math.min(sp, Math.abs(ty - player.py));
+      player.step += dt;
+    } else if (held) { tryMove(held); }
+    else if (player.auto && !reduce && now - player.idleAt > 700) {
+      // wander the loop; stop now and then to use the tool facing the next way
+      if (loopLeft <= 0) { loopI = (loopI + 1) % LOOP.length; loopLeft = LOOP[loopI][1]; face(LOOP[loopI][0]); if (loopI % 2) { use(); } }
+      else { tryMove(LOOP[loopI][0]); loopLeft--; }
+    }
+    const walking = player.px !== tx || player.py !== ty || held;
+    let im;
+    if (player.using) { const u = player.using; im = u.frames[u.seq[Math.min(u.i, u.seq.length - 1)]]; }
+    else {
+      const fr = walkFrames(player.facing, state.item, state.style, state.tier);
+      im = walking ? fr[1 + Math.floor(player.step / 95) % (fr.length - 1)] : fr[0];
+    }
+    sg.imageSmoothingEnabled = false;
+    sg.drawImage(field, 0, 0);
+    // the tile in front
+    const [fx, fy] = DV[player.dir || 'down'];
+    sg.strokeStyle = 'rgba(255,248,220,.55)'; sg.lineWidth = 1;
+    sg.strokeRect(player.x * 16 + fx * 16 + 0.5, player.y * 16 + fy * 16 + 0.5, 15, 15);
+    const ox = Math.round(player.px) - HA.FX, oy = Math.round(player.py) - HA.FY - 6;
+    if (player.flip) { sg.save(); sg.translate(ox + HA.W, oy); sg.scale(-1, 1); sg.drawImage(im, 0, 0); sg.restore(); }
+    else sg.drawImage(im, ox, oy);
+  }
+  addEventListener('keydown', (e) => {
+    const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' }[e.key];
+    if (k) { e.preventDefault(); player.auto = false; held = k; if (!player.using && player.px === player.x * 16 && player.py === player.y * 16) tryMove(k); }
+    if (e.key === ' ' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); player.auto = false; use(); }
+  });
+  addEventListener('keyup', (e) => { const k = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' }[e.key]; if (k === held) held = null; });
+
+  // ---------- little looping canvases in the cards ----------
+  const loops = [];
+  function loopCanvas(kind, dir, opts) {
+    const c = document.createElement('canvas'); c.width = HA.W; c.height = HA.H; loops.push({ c, kind, dir, ...opts }); return c;
+  }
+  function drawLoops(now) {
+    loops.forEach((L) => {
+      const g = L.c.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, HA.W, HA.H);
+      let im;
+      if (L.kind === 'walk') {
+        const fr = walkFrames(L.dir, L.item || state.item, L.style, L.tier ?? state.tier);
+        im = reduce ? fr[0] : fr[1 + Math.floor(now / 95) % (fr.length - 1)];
+      } else {
+        const fr = useFrames(L.dir, L.item, state.tier), seq = useSeq(L.item, fr.length), ms = useMs(L.item);
+        const total = ms.slice(0, seq.length).reduce((a, b) => a + b, 0) + 700;
+        let t = reduce ? total - 1 : now % total, i = 0;
+        while (i < seq.length && t > ms[i]) { t -= ms[i]; i++; }
+        im = fr[i < seq.length ? seq[i] : 0];
+        if (i >= seq.length) im = walkFrames(L.dir, L.item, 'hand', state.tier)[0];
+      }
+      g.drawImage(im, 0, 0);
+    });
+  }
+  const trio = (kind, opts) => {
+    const fig = document.createElement('div'); fig.className = 'trio';
+    DIRS.forEach(([d, label]) => { const f = document.createElement('figure'); f.append(loopCanvas(kind, d, opts));
+      const cap = document.createElement('figcaption'); cap.textContent = label; f.append(cap); fig.append(f); });
+    return fig;
+  };
+
+  function build() {
+    const seg = (el, list, key, cast = (v) => v) => {
+      $(el).innerHTML = list.map(([v, label]) => `<button class="btn" type="button" data-${key}="${v}">${label}</button>`).join('');
+    };
+    seg('#items', ITEMS, 'item'); seg('#styles', STYLES, 'style'); seg('#tiers', TIERS, 'tier');
+
+    $('#style-cards').innerHTML = ''; $('#use-cards').innerHTML = ''; $('#tier-cards').innerHTML = '';
+    STYLES.forEach(([id, name, what]) => {
+      const a = document.createElement('article'); a.className = 'card wood';
+      a.innerHTML = `<h3>${name}</h3><p class="what">${what}</p>`;
+      a.append(trio('walk', { style: id }));
+      const r = document.createElement('div'); r.className = 'row';
+      r.innerHTML = `<button class="btn" type="button" data-try="${id}">Try in the preview</button><button class="btn pick" type="button" data-pick="${id}" aria-pressed="false">Pick this one</button>`;
+      a.append(r); $('#style-cards').append(a);
+    });
+    [['hoe', 'Hoe', 'Lifted, then swung down into the tile in front, with a puff of dirt.'],
+     ['can', 'Watering can', 'Tipped forward over the tile, with water falling from the spout.'],
+     ['seeds:carrot', 'Seeds', 'The hand reaches out over the tile and the seeds drop in.']].forEach(([item, name, what]) => {
+      const a = document.createElement('article'); a.className = 'card wood';
+      a.innerHTML = `<h3>${name}</h3><p class="what">${what}</p>`;
+      a.append(trio('use', { item })); $('#use-cards').append(a);
+    });
+    [['hoe', 'Hoe'], ['can', 'Watering can']].forEach(([item, name]) => {
+      const a = document.createElement('article'); a.className = 'card wood';
+      a.innerHTML = `<h3>${name}: basic, copper, gold</h3>`;
+      const fig = document.createElement('div'); fig.className = 'trio';
+      TIERS.forEach(([t, label]) => { const f = document.createElement('figure'); f.append(loopCanvas('walk', 'down', { item, style: 'hand', tier: +t }));
+        const cap = document.createElement('figcaption'); cap.textContent = label; f.append(cap); fig.append(f); });
+      a.append(fig); $('#tier-cards').append(a);
+    });
+  }
+
+  function draw() {
+    document.querySelectorAll('[data-item]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.item === state.item));
+    document.querySelectorAll('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === state.style));
+    document.querySelectorAll('[data-tier]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.tier === state.tier));
+    document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === state.pick));
+    const name = Object.fromEntries(STYLES.map(([id, n]) => [id, n]));
+    $('#summary').textContent = 'Holding style: ' + (state.pick ? name[state.pick] : 'not picked yet') +
+      '\nUsing animations: hoe swing, watering, sowing seeds (as shown)\nTool upgrades: copper and gold show in the hands';
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.item) state.item = d.item;
+    else if (d.style) state.style = d.style;
+    else if (d.tier) state.tier = +d.tier;
+    else if (d.try) { state.style = d.try; $('#try').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (d.pick) state.pick = state.pick === d.pick ? null : d.pick;
+    else if (b.id === 'use') { player.auto = false; use(); return; }
+    else if (b.id === 'copy') {
+      navigator.clipboard.writeText($('#summary').textContent).then(() => { $('#copied').textContent = 'Copied. Paste it in the chat.'; })
+        .catch(() => { $('#copied').textContent = "Couldn't copy here: select the text above and copy it."; });
+      return;
+    } else return;
+    save(); draw();
+  });
+
+  function start(data) {
+    let saved = data && data.item ? data : null;
+    if (!saved) try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (saved) state = { ...state, ...saved };
+    build(); draw();
+    const tick = (now) => { frameStage(now); drawLoops(now); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => state);
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data ? hot.data : {});
+}
+</script>
+</body>
+</html>

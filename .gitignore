@@ -1,0 +1,9 @@
+# Godot's import cache; it is rebuilt automatically
+.godot/
+*.tmp
+# Node packages for the art and sound tools; reinstall with npm install in tools/
+node_modules/
+# Godot export output and editor settings
+/build/
+export_presets.cfg
+.DS_Store

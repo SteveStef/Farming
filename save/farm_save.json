@@ -1,0 +1,597 @@
+{
+	"animals": [
+		{
+			"home": "65,5",
+			"kind": "duck",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "70,7",
+			"kind": "duck",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "6,32",
+			"kind": "chicken",
+			"last": 30,
+			"owned": true,
+			"tended": false
+		},
+		{
+			"home": "10,34",
+			"kind": "chicken",
+			"last": 30,
+			"owned": true,
+			"tended": false
+		},
+		{
+			"home": "12,46",
+			"kind": "duck",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "70,46",
+			"kind": "duck",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "75,49",
+			"kind": "chicken",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "71,50",
+			"kind": "cow",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "74,51",
+			"kind": "sheep",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "72,53",
+			"kind": "pig",
+			"last": 0,
+			"owned": false,
+			"tended": false
+		},
+		{
+			"home": "14,22",
+			"kind": "cow",
+			"last": 46,
+			"owned": true,
+			"tended": false
+		}
+	],
+	"crops": {
+		"11,31": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"12,31": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"12,32": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"12,33": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"12,34": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"13,31": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"13,32": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"13,33": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"13,34": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"13,35": {
+			"age": 2,
+			"id": "cabbage"
+		},
+		"3,31": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"3,32": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"3,33": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"3,34": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"3,35": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,20": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,21": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,22": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,23": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,24": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,25": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,31": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"4,32": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,33": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,34": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"4,35": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,20": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,21": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,22": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,23": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,24": {
+			"age": 3,
+			"id": "cabbage"
+		},
+		"5,25": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"5,31": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"5,32": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"5,33": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"5,34": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"5,35": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"6,20": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,21": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,22": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,23": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,24": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,25": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"6,32": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"6,33": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"6,34": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"6,35": {
+			"age": 3,
+			"id": "strawberry"
+		},
+		"7,24": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"7,25": {
+			"age": 3,
+			"id": "carrot"
+		},
+		"8,25": {
+			"age": 3,
+			"id": "carrot"
+		}
+	},
+	"day": 47,
+	"fish_caught": {
+		"carp": 69,
+		"minnow": 216,
+		"pike": 125,
+		"sunfish": 3,
+		"trout": 1
+	},
+	"given": {
+		"gold": 1500,
+		"milk": 1
+	},
+	"gold": 1245,
+	"hot": "milk",
+	"inv": {
+		"carp": 9,
+		"carrot": 29,
+		"minnow": 11,
+		"radish": 10,
+		"seed:pumpkin": 17
+	},
+	"map": 2,
+	"milestone": 2,
+	"next_worker": 7,
+	"orders": [
+		{
+			"due": 49,
+			"from": "hollis",
+			"item": "egg",
+			"qty": 2,
+			"reward": 54
+		},
+		{
+			"due": 51,
+			"from": "mira",
+			"item": "cabbage",
+			"qty": 5,
+			"reward": 315
+		},
+		{
+			"due": 49,
+			"from": "bram",
+			"item": "carp",
+			"qty": 4,
+			"reward": 180
+		}
+	],
+	"owned": [
+		"home",
+		"pasture"
+	],
+	"prices": {
+		"cabbage": 42.0069273663279,
+		"carp": 27.968880722787,
+		"carrot": 28.3385974710668,
+		"catfish": 65.0,
+		"eel": 110.0,
+		"egg": 17.9973560492769,
+		"milk": 31.999995657311,
+		"minnow": 9.51666050891283,
+		"pike": 70.64891015625,
+		"pumpkin": 162.478839538446,
+		"radish": 14.1684172681366,
+		"salmon": 90.0,
+		"strawberry": 80.9804431857779,
+		"sunfish": 39.9999800994328,
+		"tomato": 68.7497086525303,
+		"trout": 49.9999863306686,
+		"truffle": 59.9998662200492,
+		"wheat": 24.9962023828645,
+		"wool": 69.9998216683204
+	},
+	"products": {
+		"14,22": "milk"
+	},
+	"savings": 24,
+	"scarecrows": [
+		"14,23"
+	],
+	"soil": {
+		"10,20": true,
+		"10,21": true,
+		"10,22": true,
+		"10,23": true,
+		"10,24": true,
+		"10,25": true,
+		"10,31": true,
+		"10,32": true,
+		"10,33": true,
+		"10,34": true,
+		"10,35": true,
+		"11,20": true,
+		"11,21": true,
+		"11,22": true,
+		"11,23": true,
+		"11,24": true,
+		"11,25": true,
+		"11,31": true,
+		"11,32": true,
+		"11,33": true,
+		"11,34": true,
+		"11,35": true,
+		"12,20": true,
+		"12,21": true,
+		"12,22": true,
+		"12,23": true,
+		"12,24": true,
+		"12,25": true,
+		"12,31": true,
+		"12,32": true,
+		"12,33": true,
+		"12,34": true,
+		"12,35": true,
+		"13,20": true,
+		"13,21": true,
+		"13,22": true,
+		"13,23": true,
+		"13,24": true,
+		"13,25": true,
+		"13,31": true,
+		"13,32": true,
+		"13,33": true,
+		"13,34": true,
+		"13,35": true,
+		"3,31": true,
+		"3,32": true,
+		"3,33": true,
+		"3,34": true,
+		"3,35": true,
+		"4,20": true,
+		"4,21": true,
+		"4,22": true,
+		"4,23": true,
+		"4,24": true,
+		"4,25": true,
+		"4,31": true,
+		"4,32": true,
+		"4,33": true,
+		"4,34": true,
+		"4,35": true,
+		"5,20": true,
+		"5,21": true,
+		"5,22": true,
+		"5,23": true,
+		"5,24": true,
+		"5,25": true,
+		"5,31": true,
+		"5,32": true,
+		"5,33": true,
+		"5,34": true,
+		"5,35": true,
+		"6,20": true,
+		"6,21": true,
+		"6,22": true,
+		"6,23": true,
+		"6,24": true,
+		"6,25": true,
+		"6,31": true,
+		"6,32": true,
+		"6,33": true,
+		"6,34": true,
+		"6,35": true,
+		"7,20": true,
+		"7,21": true,
+		"7,22": true,
+		"7,23": true,
+		"7,24": true,
+		"7,25": true,
+		"7,31": true,
+		"7,32": true,
+		"7,33": true,
+		"7,34": true,
+		"7,35": true,
+		"8,20": true,
+		"8,21": true,
+		"8,22": true,
+		"8,23": true,
+		"8,24": true,
+		"8,25": true,
+		"8,31": true,
+		"8,32": true,
+		"8,33": true,
+		"8,34": true,
+		"8,35": true,
+		"9,20": true,
+		"9,21": true,
+		"9,22": true,
+		"9,23": true,
+		"9,24": true,
+		"9,25": true,
+		"9,31": true,
+		"9,32": true,
+		"9,33": true,
+		"9,34": true,
+		"9,35": true
+	},
+	"tools": {
+		"axe": -1,
+		"can": 1,
+		"hoe": 1,
+		"pick": -1,
+		"rod": 2,
+		"shovel": 0
+	},
+	"version": 1,
+	"water": 40,
+	"weeds": {
+		"11,20": 0,
+		"12,31": 0,
+		"13,20": 0,
+		"13,22": 1,
+		"13,34": 0,
+		"3,32": 1,
+		"4,33": 0,
+		"5,20": 1,
+		"5,31": 1,
+		"9,21": 1,
+		"9,33": 1
+	},
+	"wild": {
+		"10,14": "bramble",
+		"10,15": "rock",
+		"10,4": "bramble",
+		"11,14": "stump",
+		"11,15": "stump",
+		"11,9": "stump",
+		"12,10": "rock",
+		"12,14": "bramble",
+		"12,16": "bramble",
+		"12,8": "stump",
+		"12,9": "bramble",
+		"13,15": "bramble",
+		"13,16": "bramble",
+		"13,8": "bramble",
+		"14,10": "rock",
+		"14,15": "bramble",
+		"14,16": "stump",
+		"14,2": "stump",
+		"14,3": "stump",
+		"14,4": "rock",
+		"14,8": "bramble",
+		"15,10": "rock",
+		"15,14": "stump",
+		"15,4": "stump",
+		"15,8": "rock",
+		"16,2": "stump",
+		"16,4": "stump",
+		"16,8": "bramble",
+		"17,14": "rock",
+		"17,15": "stump",
+		"18,4": "bramble",
+		"18,8": "rock",
+		"21,51": "bramble",
+		"22,50": "bramble",
+		"24,50": "bramble",
+		"25,51": "stump",
+		"26,50": "bramble",
+		"26,51": "rock",
+		"27,51": "rock",
+		"31,50": "bramble",
+		"31,52": "bramble",
+		"33,50": "rock",
+		"33,52": "bramble",
+		"34,51": "rock",
+		"41,51": "rock",
+		"41,52": "rock",
+		"44,52": "rock",
+		"45,52": "rock",
+		"48,51": "bramble",
+		"49,50": "stump",
+		"50,50": "rock",
+		"51,51": "bramble",
+		"52,51": "stump",
+		"6,14": "stump",
+		"6,15": "rock",
+		"6,3": "bramble",
+		"6,9": "bramble",
+		"7,2": "bramble",
+		"7,3": "bramble",
+		"7,8": "rock",
+		"7,9": "bramble",
+		"8,10": "stump",
+		"8,9": "rock",
+		"9,8": "bramble"
+	},
+	"wild_made": true,
+	"workers": [
+		{
+			"area": [
+				3,
+				20,
+				11,
+				16
+			],
+			"job": "plant",
+			"job2": "weed",
+			"name": "Sage",
+			"seed": "",
+			"skin": "worker_white"
+		},
+		{
+			"area": [
+				3,
+				20,
+				17,
+				18
+			],
+			"job": "harvest",
+			"job2": "fish",
+			"name": "Pip",
+			"seed": "",
+			"skin": "worker_green"
+		}
+	]
+}

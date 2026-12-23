@@ -1,0 +1,6 @@
+{
+  "name": "farm-game-tools",
+  "private": true,
+  "description": "Art and sound generators for the farm game. Run: npm install, then node export.js (art) or node render_sounds.js (sound).",
+  "dependencies": { "node-web-audio-api": "1.0.4" }
+}
